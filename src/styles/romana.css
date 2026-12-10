@@ -100,7 +100,22 @@ p { color: inherit; line-height: 1.6; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   transition: background 0.3s var(--r-ease), transform 0.3s var(--r-ease), box-shadow 0.3s var(--r-ease);
+  position: relative;
+  overflow: hidden;
 }
+/* brilho que atravessa o botão no hover */
+.r-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.r-btn:hover::after { left: 130%; transition: left 0.8s var(--r-ease); }
 .r-btn:hover { background: var(--r-vinho-profundo); transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgba(74, 18, 32, 0.6); }
 .r-btn svg { width: 16px; height: 16px; transition: transform 0.3s var(--r-ease); }
 .r-btn:hover svg { transform: translateX(3px); }
@@ -117,14 +132,32 @@ p { color: inherit; line-height: 1.6; }
 }
 .r-foto img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ===== Revelação suave ao rolar ===== */
+/* ===== Animações ao rolar (o script da página marca .in quando o bloco aparece) ===== */
+/* Texto e blocos: sobem e aparecem */
 html.r-js .rv { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--r-ease), transform 0.9s var(--r-ease); }
 html.r-js .rv.in { opacity: 1; transform: none; }
-html.r-js .rv-d1 { transition-delay: 0.08s; }
-html.r-js .rv-d2 { transition-delay: 0.16s; }
-html.r-js .rv-d3 { transition-delay: 0.24s; }
+
+/* Fotos: abrem de baixo para cima, como cortina, com um leve zoom */
+/* (a cortina fica na imagem, não na moldura: assim o navegador enxerga a moldura e sabe quando ela entra na tela) */
+html.r-js .rv-img { background: transparent; }
+html.r-js .rv-img img { clip-path: inset(100% 0 0 0); transform: scale(1.14); transition: clip-path 1.2s var(--r-ease), transform 1.6s var(--r-ease); }
+html.r-js .rv-img.in img { clip-path: inset(0 0 0 0); transform: none; }
+
+/* Filetes dourados dos sobretítulos se desenham */
+html.r-js .rv .r-over::before { transform: scaleX(0); transform-origin: right; transition: transform 0.9s var(--r-ease) 0.25s; }
+html.r-js .rv .r-over::after { transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--r-ease) 0.25s; }
+html.r-js .rv.in .r-over::before, html.r-js .rv.in .r-over::after { transform: none; }
+
+/* Atrasos em cascata */
+html.r-js .rv-d1, html.r-js .rv-d1 img { transition-delay: 0.08s; }
+html.r-js .rv-d2, html.r-js .rv-d2 img { transition-delay: 0.18s; }
+html.r-js .rv-d3, html.r-js .rv-d3 img { transition-delay: 0.28s; }
+html.r-js .rv-d4, html.r-js .rv-d4 img { transition-delay: 0.38s; }
+
 @media (prefers-reduced-motion: reduce) {
-  html.r-js .rv { opacity: 1; transform: none; transition: none; }
+  html.r-js .rv, html.r-js .rv-img, html.r-js .rv-img img,
+  html.r-js .rv .r-over::before, html.r-js .rv .r-over::after { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .r-btn::after { display: none; }
 }
 
 /* ===== Calendário (Flatpickr) nas cores da marca ===== */
