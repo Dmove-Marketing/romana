@@ -38,7 +38,7 @@ const brilhos = Array.from({ length: 30 }, () => ({
   y: Math.round(10 + sorteio() * 85),
   t: (2.6 + sorteio() * 3.4).toFixed(2),
   d: (sorteio() * 6).toFixed(2),
-  s: (0.5 + sorteio() * 0.9).toFixed(2),
+  s: (0.3 + sorteio() * 0.3).toFixed(2),
 }));
 const sobreEntrada = foto('sobre-entrada', [560, 1000], 560, 728);
 const sobrePista = foto('sobre-pista', [300, 560], 300, 400);
@@ -143,13 +143,13 @@ const ano = 2026;
         <img class="hero__logo" src={`${M}/logo-romana-creme.svg`} alt="Romana Recepções" width="150" height="25" />
         <div class="hero__txt">
           <h1 class="hero__h1">
-            <span class="l1">O espaço para viver</span>
-            <span class="l2">uma noite de</span>
+            <span class="l1">O espaço para</span>
+            <span class="l2">viver uma noite de</span>
             <span class="l3">debutante</span>
             <span class="l4">inesquecível</span>
           </h1>
           <p class="hero__p">Celebre seus 15 anos com uma festa cheia de personalidade em Belo Horizonte</p>
-          <a href="#contato" class="r-btn hero__btn">Quero conhecer o espaço <Fragment set:html={seta} /></a>
+          <a href="#contato" class="r-btn hero__btn">Quero conhecer o espaço</a>
         </div>
       </div>
     </section>
@@ -166,9 +166,9 @@ const ano = 2026;
           </div>
         </div>
         <div class="sobre__txt rv rv-d1">
-          <h2 class="r-title"><span class="t-fino">Há momentos que merecem ser</span> <span class="t-forte">celebrados em grande estilo</span></h2>
-          <p class="r-lead">Localizada no bairro Buritis, em Belo Horizonte, a Romana Recepções realiza eventos sociais, como casamentos, formaturas e festas de 15 anos.</p>
-          <p class="r-lead">Com ambientes integrados e diferentes possibilidades de contratação, reúne estrutura e fornecedores parceiros para facilitar a organização de cada comemoração.</p>
+          <h2 class="r-title"><span class="t-fino">Há momentos que merecem</span> <span class="t-fino">ser celebrados em</span> <span class="t-forte">grande estilo</span></h2>
+          <p class="r-lead">Localizada no bairro Buritis, em Belo Horizonte, a Romana<br class="br-desk" /> Recepções realiza eventos sociais como casamentos,<br class="br-desk" /> formaturas e festas de 15 anos</p>
+          <p class="r-lead">Com ambientes integrados e diferentes possibilidades<br class="br-desk" /> de contratação, reúne estrutura e fornecedores parceiros para<br class="br-desk" /> facilitar a organização de cada celebração</p>
         </div>
       </div>
     </section>
@@ -613,6 +613,9 @@ const ano = 2026;
     box-sizing: content-box;
   }
   .sobre__txt .r-lead + .r-lead { margin-top: 14px; }
+  @media (min-width: 1101px) { .sobre__txt .r-lead { text-wrap: wrap; } }
+  .sobre__txt .t-fino + .t-fino { margin-top: 0; }
+  @media (max-width: 1100px) { .br-desk { display: none; } .sobre__txt .r-lead { text-wrap: pretty; } }
 
   /* ===== AMBIENTES ===== */
   .ambientes { padding-top: 0; }
