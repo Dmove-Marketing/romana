@@ -34,11 +34,6 @@ const sobrePista = foto('sobre-pista', [300, 560], 300, 400);
 const parallax = foto('parallax-pista', [1000, 1920], 1000, 667);
 const contatoBolo = foto('contato-bolo', [420, 760], 420, 560);
 
-const ambientes = [
-  { ...foto('ambiente-salao', [460, 820], 460, 659), alt: 'Salão da Romana com mesas redondas decoradas e paredes de pedra iluminadas' },
-  { ...foto('ambiente-mesa-bolo', [460, 820], 460, 659), alt: 'Salão com lustre de cristal e mesa do bolo decorada com flores' },
-  { ...foto('ambiente-boate', [460, 820], 460, 659), alt: 'Boate integrada com pista de LED, globos espelhados e painel de LED' },
-];
 
 // Gastronomia e DJ: fotos de banco de imagem, aprovadas pela Criação (Tamires, 10/12/2026).
 const infraestrutura = [
@@ -48,6 +43,23 @@ const infraestrutura = [
   { titulo: 'Gastronomia', ...foto('infra-gastronomia', [360, 640], 360, 450), alt: 'Garçom servindo doces finos em bandeja' },
   { titulo: 'Bar de drinks', ...foto('infra-bar-drinks', [360, 640], 360, 450), alt: 'Bar de drinks com frutas e bartenders' },
   { titulo: 'DJ e música', ...foto('infra-dj', [360, 640], 360, 450), alt: 'DJ comandando a mesa de som' },
+];
+
+// Ambientes: painéis que abrem ao clicar/passar o mouse e trocam sozinhos (6 fotos da pasta AMBIENTES)
+const paineis = [
+  { ...foto('amb-boate', [640, 1200], 1200, 800), alt: 'Boate integrada com pista de LED e globos espelhados' },
+  { ...foto('amb-lustre', [640, 1200], 1200, 800), alt: 'Salão com lustre de cristal e mesa do bolo decorada' },
+  { ...foto('amb-jardim', [640, 1200], 1200, 800), alt: 'Salão com árvores, paredes de pedra e mesas decoradas' },
+  { ...foto('amb-mesa', [640, 1200], 1200, 800), alt: 'Mesa posta com arranjo de flores e luz quente' },
+  { ...foto('amb-salao', [640, 1200], 1200, 800), alt: 'Salão principal com mesas redondas sob a cobertura de vidro' },
+  { ...foto('amb-pedra', [640, 1200], 1200, 800), alt: 'Mesa decorada junto à parede de pedra iluminada' },
+];
+
+// Depoimentos em formato de stories; fotos de festa passando no fundo (ambiente, não as pessoas que escreveram)
+const fundosDepo = [
+  foto('galeria-12', [480, 900], 900, 600),
+  foto('galeria-11', [480, 900], 900, 600),
+  foto('galeria-10', [480, 900], 900, 600),
 ];
 
 const depoimentos = [
@@ -148,13 +160,13 @@ const ano = 2026;
           <h2 class="r-title"><span class="t-fino">Diferentes</span> <span class="t-forte">ambientes para aproveitar</span></h2>
           <p class="r-lead">Salões integrados para acompanhar cada etapa da comemoração e criar diferentes momentos durante a noite</p>
         </div>
-        <div class="ambientes__row">
-          {ambientes.map((a, i) => (
-            <figure class="ambiente">
-              <div class={`r-foto ambiente__arch rv-img rv-d${i + 1}`}>
-                <img src={a.src} srcset={a.srcset} sizes="(max-width: 820px) 72vw, 360px" width={a.width} height={a.height} loading="lazy" decoding="async" alt={a.alt} />
-              </div>
-            </figure>
+        <div class="amb rv" data-amb>
+          {paineis.map((pn, i) => (
+            <button type="button" class:list={['amb__p', { 'is-on': i === 0 }]} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ver ambiente: ${pn.alt}`}>
+              <img src={pn.src} srcset={pn.srcset} sizes="(max-width: 820px) 100vw, 760px" width={pn.width} height={pn.height} loading="lazy" decoding="async" alt={pn.alt} />
+              <span class="amb__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="amb__mais" aria-hidden="true">+</span>
+            </button>
           ))}
         </div>
       </div>
@@ -188,17 +200,38 @@ const ano = 2026;
       </div>
     </section>
 
-    <!-- ====================== DEPOIMENTOS ====================== -->
-    <section class="r-section depo" id="depoimentos">
-      <div class="r-wrap">
-        <div class="depo__grid">
+    <!-- ====================== DEPOIMENTOS (stories) ====================== -->
+    <section class="depo" id="depoimentos" aria-roledescription="carrossel" aria-label="Depoimentos">
+      <div class="depo__fundos" aria-hidden="true">
+        {fundosDepo.map((f, i) => (
+          <img class:list={['depo__fundo', { 'is-on': i === 0 }]} src={f.grande} width={f.width} height={f.height} loading="lazy" decoding="async" alt="" />
+        ))}
+      </div>
+      <LuzesBalada intensidade={0.75} raios={false} />
+
+      <div class="r-wrap depo__inner">
+        <div class="depo__barras" aria-hidden="true">
+          {depoimentos.map((_, i) => <span class:list={['depo__barra', { 'is-on': i === 0 }]}><i></i></span>)}
+        </div>
+
+        <div class="depo__slides" aria-live="polite">
           {depoimentos.map((d, i) => (
-            <figure class={`depo__card rv rv-d${i + 1}`}>
+            <figure class:list={['depo__slide', { 'is-on': i === 0 }]} aria-hidden={i === 0 ? 'false' : 'true'}>
               <svg class="depo__aspas" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M9 30C4 30 0 26.2 0 21 0 11 6.6 3 17 0l1.4 3.4C12.6 5.6 9.6 9.4 9 13.2 13.8 13 18 16.6 18 21.4 18 26.3 14 30 9 30zm22 0c-5 0-9-3.8-9-9 0-10 6.6-18 17-21l1.4 3.4c-5.8 2.2-8.8 6-9.4 9.8 4.8-.2 9 3.4 9 8.2 0 4.9-4 8.6-9 8.6z"/></svg>
               <blockquote>{d.texto}</blockquote>
               <figcaption>{d.nome}</figcaption>
             </figure>
           ))}
+        </div>
+
+        <div class="depo__nav">
+          <button type="button" class="depo__seta" data-dir="-1" aria-label="Depoimento anterior">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg>
+          </button>
+          <span class="depo__cont"><b>1</b> / {depoimentos.length}</span>
+          <button type="button" class="depo__seta" data-dir="1" aria-label="Próximo depoimento">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -282,6 +315,67 @@ const ano = 2026;
       els.forEach((el) => el.classList.add('in'));
     }
 
+    // Ambientes: painéis que abrem ao clicar/passar o mouse e trocam sozinhos
+    const amb = document.querySelector<HTMLElement>('[data-amb]');
+    if (amb) {
+      const ps = [...amb.querySelectorAll<HTMLButtonElement>('.amb__p')];
+      const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const TEMPO = 4000;
+      amb.style.setProperty('--amb-t', TEMPO + 'ms');
+      let atual = 0; let timer: number | undefined; let visivel = false; let pausa = false;
+      const abrir = (i: number) => {
+        atual = (i + ps.length) % ps.length;
+        ps.forEach((p, k) => { p.classList.toggle('is-on', k === atual); p.setAttribute('aria-pressed', String(k === atual)); });
+        // reinicia a barra de tempo
+        amb.classList.remove('rodando'); void amb.offsetWidth; if (visivel && !reduz) amb.classList.add('rodando');
+        agenda();
+      };
+      const agenda = () => {
+        clearTimeout(timer);
+        if (reduz || !visivel || pausa) return;
+        timer = window.setTimeout(() => abrir(atual + 1), TEMPO);
+      };
+      ps.forEach((p, i) => {
+        p.addEventListener('click', () => abrir(i));
+        p.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches && i !== atual) abrir(i); });
+      });
+      amb.addEventListener('mouseenter', () => { pausa = true; amb.classList.add('pausado'); clearTimeout(timer); });
+      amb.addEventListener('mouseleave', () => { pausa = false; amb.classList.remove('pausado'); abrir(atual); });
+      new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) abrir(atual); else { clearTimeout(timer); amb.classList.remove('rodando'); } }, { threshold: 0.35 }).observe(amb);
+    }
+
+    // Depoimentos em stories: a barra de cima dita o tempo; toque/seta/arrastar troca
+    const depo = document.querySelector<HTMLElement>('.depo');
+    if (depo) {
+      const slides = [...depo.querySelectorAll<HTMLElement>('.depo__slide')];
+      const barras = [...depo.querySelectorAll<HTMLElement>('.depo__barra')];
+      const fundos = [...depo.querySelectorAll<HTMLElement>('.depo__fundo')];
+      const cont = depo.querySelector('.depo__cont b');
+      const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let atual = 0;
+      const ir = (i: number) => {
+        atual = (i + slides.length) % slides.length;
+        slides.forEach((s, k) => { s.classList.toggle('is-on', k === atual); s.setAttribute('aria-hidden', String(k !== atual)); });
+        fundos.forEach((f, k) => f.classList.toggle('is-on', k === atual % fundos.length));
+        barras.forEach((b, k) => { b.classList.toggle('is-on', k === atual); b.classList.toggle('feita', k < atual); });
+        if (cont) cont.textContent = String(atual + 1);
+        const r = depo.classList.contains('rodando');
+        depo.classList.remove('rodando'); void depo.offsetWidth; if (r) depo.classList.add('rodando');
+      };
+      barras.forEach((b) => b.querySelector('i')!.addEventListener('animationend', () => ir(atual + 1)));
+      depo.querySelectorAll<HTMLButtonElement>('.depo__seta').forEach((b) => b.addEventListener('click', () => ir(atual + Number(b.dataset.dir))));
+      depo.querySelector('.depo__slides')!.addEventListener('click', (e) => {
+        const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+        ir(atual + ((e as MouseEvent).clientX < r.left + r.width * 0.3 ? -1 : 1));
+      });
+      let x0 = 0;
+      depo.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      depo.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ir(atual + (dx < 0 ? 1 : -1)); });
+      depo.addEventListener('mouseenter', () => depo.classList.add('pausado'));
+      depo.addEventListener('mouseleave', () => depo.classList.remove('pausado'));
+      if (!reduz) new IntersectionObserver(([e]) => depo.classList.toggle('rodando', e.isIntersecting), { threshold: 0.4 }).observe(depo);
+    }
+
     // Galeria: foto ampliada
     const lb = document.getElementById('lightbox') as HTMLDialogElement | null;
     if (lb) {
@@ -354,7 +448,7 @@ const ano = 2026;
   }
   .hero__h1 .l1, .hero__h1 .l2 { font-weight: 300; font-size: clamp(30px, 3.5vw, 50px); letter-spacing: 0.01em; }
   .hero__h1 .l3 { font-weight: 400; font-size: clamp(54px, 6.8vw, 98px); letter-spacing: -0.01em; line-height: 0.95; margin: 2px 0 4px -3px; }
-  .hero__h1 .l4 { font-weight: 500; font-size: clamp(26px, 2.9vw, 42px); letter-spacing: 0.06em; color: var(--r-champanhe); }
+  .hero__h1 .l4 { font-weight: 500; font-size: clamp(26px, 2.9vw, 42px); letter-spacing: 0.06em; color: #fff; }
   .hero__p {
     font-weight: 300;
     font-size: clamp(17px, 1.5vw, 20px);
@@ -406,10 +500,79 @@ const ano = 2026;
   /* ===== AMBIENTES ===== */
   .ambientes { padding-top: 0; }
   .ambientes .r-wrap { border-top: 1px solid var(--r-areia); padding-top: var(--r-section); }
-  .ambientes__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
-  .ambiente { margin: 0; }
-  .ambiente:nth-child(2) { margin-top: 48px; }
-  .ambiente__arch { aspect-ratio: 3 / 4.3; }
+  /* Painéis que abrem (sanfona de fotos) */
+  .amb { display: flex; gap: 10px; height: clamp(380px, 42vw, 560px); }
+  .amb__p {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #12060b;
+    cursor: pointer;
+    transition: flex-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .amb__p.is-on { flex-grow: 5; cursor: default; }
+  .amb__p img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.18);
+    filter: saturate(0.6) brightness(0.5);
+    transition: transform 6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s;
+  }
+  .amb__p.is-on img { transform: scale(1.02); filter: none; }
+  .amb__p:not(.is-on):hover img { filter: saturate(0.9) brightness(0.75); }
+  .amb__p::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 40%;
+    background: linear-gradient(0deg, rgba(14, 4, 9, 0.6), transparent);
+    z-index: 1;
+  }
+  .amb__n {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    z-index: 2;
+    font: 500 14px/1 var(--font-body);
+    letter-spacing: 0.2em;
+    color: #fff;
+  }
+  .amb__mais {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    color: #fff;
+    font: 300 22px/32px var(--font-body);
+    text-align: center;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .amb__p.is-on .amb__mais { opacity: 0; transform: scale(0.6); }
+  /* barra de tempo da troca automática */
+  .amb__p::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+    height: 3px;
+    width: 0;
+    background: #fff;
+  }
+  .amb.rodando .amb__p.is-on::after { animation: ambTempo var(--amb-t, 4s) linear forwards; }
+  .amb.pausado .amb__p.is-on::after { animation-play-state: paused; }
+  @keyframes ambTempo { to { width: 100%; } }
 
   /* ===== INFRAESTRUTURA (rose: linha 15 anos) ===== */
   .infra { background: var(--r-rose); }
@@ -441,37 +604,88 @@ const ano = 2026;
   .parallax__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
   .parallax::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(74, 18, 32, 0.35), rgba(74, 18, 32, 0.1) 40%, rgba(74, 18, 32, 0.35)); pointer-events: none; }
 
-  /* ===== DEPOIMENTOS ===== */
-  .depo { background: var(--r-marmore); }
-  .depo__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 28px); }
-  .depo__card {
+  /* ===== DEPOIMENTOS (stories, fundo escuro com luzes) ===== */
+  .depo {
     position: relative;
-    margin: 0;
-    padding: 56px 32px 34px;
-    background: #fff;
-    border: 1px solid var(--r-areia);
-    border-top: 2px solid var(--r-champanhe);
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
+    isolation: isolate;
+    overflow: hidden;
+    background: #12060b;
+    color: #fff;
+    padding: clamp(80px, 10vw, 130px) 0;
   }
-  .depo__aspas {
+  .depo__fundos { position: absolute; inset: 0; z-index: -2; }
+  .depo__fundo {
     position: absolute;
-    top: 26px;
-    left: 32px;
-    width: 30px;
-    height: 22px;
-    color: var(--r-champanhe);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.12);
+    filter: blur(2px) saturate(1.1);
+    transition: opacity 1.4s ease, transform 8s linear;
   }
-  .depo__card blockquote { font-size: 16.5px; line-height: 1.65; color: var(--r-grafite); flex: 1; }
-  .depo__card figcaption {
-    margin-top: 26px;
-    padding-top: 18px;
-    border-top: 1px solid var(--r-areia);
-    font: 500 12.5px/1.2 var(--font-body);
-    letter-spacing: 0.2em;
+  .depo__fundo.is-on { opacity: 0.38; transform: scale(1); }
+  .depo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(80% 70% at 50% 50%, rgba(18, 6, 11, 0.35), rgba(18, 6, 11, 0.85));
+  }
+  .depo__inner { max-width: 860px; text-align: center; }
+
+  .depo__barras { display: flex; gap: 6px; margin: 0 auto 44px; max-width: 420px; }
+  .depo__barra { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+  .depo__barra i { display: block; height: 100%; width: 0; background: #fff; }
+  .depo__barra.feita i { width: 100%; }
+  .depo.rodando .depo__barra.is-on i { animation: depoTempo 7s linear forwards; }
+  .depo.pausado .depo__barra.is-on i { animation-play-state: paused; }
+  @keyframes depoTempo { to { width: 100%; } }
+
+  .depo__slides { display: grid; cursor: pointer; }
+  .depo__slide {
+    grid-area: 1 / 1;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(26px) scale(0.98);
+    filter: blur(6px);
+    transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s;
+    pointer-events: none;
+  }
+  .depo__slide.is-on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+  .depo__aspas { width: 44px; height: 33px; margin: 0 auto 26px; color: #fff; opacity: 0.9; display: block; }
+  .depo__slide blockquote {
+    font: 400 clamp(21px, 2.5vw, 30px)/1.42 var(--font-body);
+    color: #fff;
+    text-wrap: balance;
+  }
+  .depo__slide figcaption {
+    margin-top: 30px;
+    font: 500 13px/1.2 var(--font-body);
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--r-vinho);
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .depo__nav { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 44px; }
+  .depo__seta {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .depo__seta:hover { background: #fff; color: var(--r-vinho); border-color: #fff; transform: scale(1.06); }
+  .depo__seta svg { width: 16px; height: 16px; }
+  .depo__cont { font: 400 14px/1 var(--font-body); letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.7); min-width: 52px; }
+  .depo__cont b { font-weight: 500; color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .depo__slide, .depo__fundo, .amb__p, .amb__p img { transition: none; }
   }
 
   /* ===== GALERIA ===== */
@@ -516,7 +730,7 @@ const ano = 2026;
   .contato__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
   .contato__title { color: #fff; }
   .contato__title .t-fino { color: rgba(255, 255, 255, 0.86); }
-  .contato__title em { font-style: normal; color: var(--r-champanhe); }
+  .contato__title em { font-style: normal; color: #fff; }
   .contato__lead { color: rgba(247, 243, 238, 0.86); }
   .contato__frame { width: min(100%, 300px); margin-top: 48px; }
   .contato__arch { aspect-ratio: 3 / 4; }
@@ -563,21 +777,10 @@ const ano = 2026;
     .infra__cta { display: none; }
     .infra__list { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
-    .ambientes__row {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: 72%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      margin: 0 calc(var(--r-gutter) * -1);
-      padding: 0 var(--r-gutter) 8px;
-      scrollbar-width: none;
-    }
-    .ambientes__row::-webkit-scrollbar { display: none; }
-    .ambiente { scroll-snap-align: center; }
-    .ambiente:nth-child(2) { margin-top: 0; }
-
-    .depo__grid { grid-template-columns: 1fr; }
+    .amb { flex-direction: column; height: 620px; gap: 8px; }
+    .amb__p.is-on { flex-grow: 6; }
+    .amb__mais { top: 50%; left: auto; right: 16px; margin: -17px 0 0; }
+    .amb__p::after { height: 2px; }
     .galeria__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; grid-auto-flow: dense; }
     .galeria__item { grid-area: auto; }
     .galeria__item--alta { grid-row: span 2; }
