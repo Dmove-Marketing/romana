@@ -245,7 +245,6 @@ const ano = 2026;
           <button type="button" class="depo__seta" data-dir="-1" aria-label="Depoimento anterior">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg>
           </button>
-          <span class="depo__cont"><b>1</b> / {depoimentos.length}</span>
           <button type="button" class="depo__seta" data-dir="1" aria-label="Próximo depoimento">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
           </button>
@@ -258,7 +257,7 @@ const ano = 2026;
       <div class="r-wrap">
         <div class="r-head r-head--center rv">
           <h2 class="r-title"><span class="t-fino">Imagine sua festa</span> <span class="t-forte">acontecendo aqui</span></h2>
-          <p class="r-lead">Veja algumas comemorações realizadas na Romana e inspire-se para seus 15 anos</p>
+          <p class="r-lead">Veja algumas comemorações realizadas na Romana<br class="br-desk" /> e inspire-se para seus 15 anos</p>
         </div>
         <div class="galeria__grid">
           {galeria.map((g, i) => (
@@ -779,8 +778,6 @@ const ano = 2026;
   }
   .depo__seta:hover { background: #fff; color: var(--r-vinho); border-color: #fff; transform: scale(1.06); }
   .depo__seta svg { width: 16px; height: 16px; }
-  .depo__cont { font: 400 14px/1 var(--font-body); letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.7); min-width: 52px; }
-  .depo__cont b { font-weight: 500; color: #fff; }
 
   @media (prefers-reduced-motion: reduce) {
     .depo__slide, .depo__fundo, .amb__p, .amb__p img { transition: none; }
