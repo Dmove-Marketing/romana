@@ -1,0 +1,94 @@
+---
+// Luzes de balada animadas, no espírito do degradê do KV (rosa, magenta e violeta).
+// Uso: dentro de uma seção com `position: relative; isolation: isolate; overflow: hidden`.
+// Fica atrás do conteúdo (z-index -1) e por cima da foto/fundo (mix-blend-mode: screen).
+interface Props {
+  /** 0 a 1: força geral das luzes */
+  intensidade?: number;
+  /** mostra os raios de luz que balançam de cima (canhões de pista) */
+  raios?: boolean;
+}
+const { intensidade = 1, raios = true } = Astro.props;
+---
+
+<div class="lz" aria-hidden="true" style={`--lz-i: ${intensidade}`}>
+  <span class="lz-b lz-b1"></span>
+  <span class="lz-b lz-b2"></span>
+  <span class="lz-b lz-b3"></span>
+  {raios && <span class="lz-r lz-r1"></span>}
+  {raios && <span class="lz-r lz-r2"></span>}
+  {raios && <span class="lz-r lz-r3"></span>}
+  <span class="lz-base"></span>
+</div>
+
+<style>
+  .lz {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: var(--lz-i);
+  }
+  .lz > span { position: absolute; mix-blend-mode: screen; will-change: transform, opacity; }
+
+  /* —— focos de luz (manchas grandes e desfocadas) —— */
+  .lz-b { width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(50px); }
+  .lz-b1 {
+    left: -18vmax; top: -12vmax;
+    background: radial-gradient(circle, rgba(255, 70, 165, 0.8), rgba(255, 70, 165, 0) 62%);
+    animation: lzB1 11s ease-in-out infinite alternate;
+  }
+  .lz-b2 {
+    right: -20vmax; top: 10%;
+    background: radial-gradient(circle, rgba(140, 70, 255, 0.75), rgba(140, 70, 255, 0) 62%);
+    animation: lzB2 14s ease-in-out infinite alternate;
+  }
+  .lz-b3 {
+    left: 20%; bottom: -30vmax;
+    background: radial-gradient(circle, rgba(255, 150, 190, 0.7), rgba(255, 150, 190, 0) 62%);
+    animation: lzB3 9s ease-in-out infinite alternate;
+  }
+  @keyframes lzB1 { 0% { transform: translate(0, 0) scale(1); opacity: 0.55; } 50% { opacity: 1; } 100% { transform: translate(22vw, 14vh) scale(1.2); opacity: 0.7; } }
+  @keyframes lzB2 { 0% { transform: translate(0, 0) scale(1.1); opacity: 0.8; } 50% { opacity: 0.4; } 100% { transform: translate(-26vw, -10vh) scale(0.9); opacity: 0.9; } }
+  @keyframes lzB3 { 0% { transform: translate(-10vw, 0) scale(0.9); opacity: 0.5; } 100% { transform: translate(18vw, -6vh) scale(1.15); opacity: 0.95; } }
+
+  /* —— raios: canhões de luz que balançam a partir do teto —— */
+  .lz-r {
+    top: -8%;
+    width: 46vmax;
+    height: 130%;
+    transform-origin: 50% 0;
+    filter: blur(3px);
+    background: conic-gradient(from 180deg at 50% 0%,
+      transparent 0deg 170deg,
+      rgba(255, 90, 180, 0.55) 175deg,
+      rgba(255, 235, 245, 0.6) 180deg,
+      rgba(150, 90, 255, 0.55) 185deg,
+      transparent 190deg 360deg);
+  }
+  .lz-r1 { left: 8%; animation: lzR1 5s ease-in-out infinite alternate; }
+  .lz-r2 { left: 46%; animation: lzR2 6.5s ease-in-out infinite alternate; }
+  .lz-r3 { right: -6%; animation: lzR3 5.8s ease-in-out infinite alternate; }
+  @keyframes lzR1 { from { transform: rotate(-30deg); opacity: 0.5; } to { transform: rotate(22deg); opacity: 1; } }
+  @keyframes lzR2 { from { transform: rotate(26deg); opacity: 1; } to { transform: rotate(-24deg); opacity: 0.45; } }
+  @keyframes lzR3 { from { transform: rotate(34deg); opacity: 0.55; } to { transform: rotate(-12deg); opacity: 1; } }
+
+  /* —— brilho rosado de baixo, como no KV, pulsando no ritmo da pista —— */
+  .lz-base {
+    left: -10%; right: -10%; bottom: -12%;
+    height: 55%;
+    background: radial-gradient(60% 80% at 35% 100%, rgba(255, 110, 170, 0.75), rgba(190, 40, 120, 0.45) 45%, transparent 75%);
+    animation: lzBase 4.8s ease-in-out infinite alternate;
+  }
+  @keyframes lzBase { from { opacity: 0.55; transform: scaleY(0.92); } to { opacity: 1; transform: scaleY(1.06); } }
+
+  @media (max-width: 820px) {
+    .lz-r { width: 70vmax; }
+    .lz-r3 { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lz > span { animation: none; }
+  }
+</style>

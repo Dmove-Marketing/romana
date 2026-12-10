@@ -51,30 +51,16 @@ p { color: inherit; line-height: 1.6; }
 .r-wrap { max-width: var(--r-wrap); margin: 0 auto; padding: 0 var(--r-gutter); }
 .r-section { padding: var(--r-section) 0; }
 
-/* Sobretítulo: Medium, caixa alta, 0,24em, ouro escuro */
-.r-over {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  font: 500 12.5px/1.2 var(--font-body);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--r-ouro);
-  margin-bottom: 18px;
-}
-.r-over::before { content: ''; width: 36px; height: 1px; background: var(--r-champanhe); }
-.r-over--center { justify-content: center; }
-.r-over--center::after { content: ''; width: 36px; height: 1px; background: var(--r-champanhe); }
-.r-over--dark { color: var(--r-champanhe); }
-
-/* Título: Medium, CAIXA ALTA, 0,08em, vinho */
+/* Título no estilo do KV: caixa alta, parte fina (Light) + parte forte (Medium, maior) */
 .r-title {
-  font: 500 clamp(25px, 3.1vw, 36px)/1.22 var(--font-display);
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
   text-transform: uppercase;
   color: var(--r-vinho);
   text-wrap: balance;
+  line-height: 1.04;
 }
+.r-title .t-fino { display: block; font-weight: 300; font-size: clamp(22px, 2.5vw, 32px); letter-spacing: 0.04em; color: var(--r-grafite); }
+.r-title .t-forte { display: block; font-weight: 500; font-size: clamp(32px, 4.2vw, 56px); letter-spacing: 0.01em; margin-top: 4px; }
 .r-lead {
   margin-top: 18px;
   font-size: clamp(17px, 1.5vw, 19px);
@@ -143,11 +129,6 @@ html.r-js .rv-img { background: transparent; }
 html.r-js .rv-img img { clip-path: inset(100% 0 0 0); transform: scale(1.14); transition: clip-path 1.2s var(--r-ease), transform 1.6s var(--r-ease); }
 html.r-js .rv-img.in img { clip-path: inset(0 0 0 0); transform: none; }
 
-/* Filetes dourados dos sobretítulos se desenham */
-html.r-js .rv .r-over::before { transform: scaleX(0); transform-origin: right; transition: transform 0.9s var(--r-ease) 0.25s; }
-html.r-js .rv .r-over::after { transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--r-ease) 0.25s; }
-html.r-js .rv.in .r-over::before, html.r-js .rv.in .r-over::after { transform: none; }
-
 /* Atrasos em cascata */
 html.r-js .rv-d1, html.r-js .rv-d1 img { transition-delay: 0.08s; }
 html.r-js .rv-d2, html.r-js .rv-d2 img { transition-delay: 0.18s; }
@@ -155,8 +136,7 @@ html.r-js .rv-d3, html.r-js .rv-d3 img { transition-delay: 0.28s; }
 html.r-js .rv-d4, html.r-js .rv-d4 img { transition-delay: 0.38s; }
 
 @media (prefers-reduced-motion: reduce) {
-  html.r-js .rv, html.r-js .rv-img, html.r-js .rv-img img,
-  html.r-js .rv .r-over::before, html.r-js .rv .r-over::after { opacity: 1; transform: none; clip-path: none; transition: none; }
+  html.r-js .rv, html.r-js .rv-img, html.r-js .rv-img img { opacity: 1; transform: none; clip-path: none; transition: none; }
   .r-btn::after { display: none; }
 }
 

@@ -9,6 +9,7 @@
 // Fotos: Drive > Landing pages > DEBUTANTE > fotos (tratadas em webp, 2 larguras cada).
 import Base from '../layouts/Base.astro';
 import LeadFormRomana from '../components/LeadFormRomana.astro';
+import LuzesBalada from '../components/LuzesBalada.astro';
 import config from '../../config.json';
 import '../styles/romana.css';
 
@@ -104,7 +105,7 @@ const ano = 2026;
         />
       </picture>
       <div class="hero__luz" aria-hidden="true"></div>
-      <div class="hero__spot" aria-hidden="true"></div>
+      <LuzesBalada />
 
       <div class="r-wrap hero__inner">
         <img class="hero__logo" src={`${M}/logo-romana-creme.svg`} alt="Romana Recepções" width="150" height="25" />
@@ -119,7 +120,6 @@ const ano = 2026;
           <a href="#contato" class="r-btn hero__btn">Quero conhecer o espaço <Fragment set:html={seta} /></a>
         </div>
       </div>
-      <a href="#sobre" class="hero__rolar" aria-label="Rolar para conhecer a Romana"><span></span></a>
     </section>
 
     <!-- ====================== SOBRE ====================== -->
@@ -134,8 +134,7 @@ const ano = 2026;
           </div>
         </div>
         <div class="sobre__txt rv rv-d1">
-          <span class="r-over">Romana Recepções</span>
-          <h2 class="r-title">Há momentos que merecem ser celebrados em grande estilo</h2>
+          <h2 class="r-title"><span class="t-fino">Há momentos que merecem ser</span> <span class="t-forte">celebrados em grande estilo</span></h2>
           <p class="r-lead">Localizada no bairro Buritis, em Belo Horizonte, a Romana Recepções realiza eventos sociais, como casamentos, formaturas e festas de 15 anos.</p>
           <p class="r-lead">Com ambientes integrados e diferentes possibilidades de contratação, reúne estrutura e fornecedores parceiros para facilitar a organização de cada comemoração.</p>
         </div>
@@ -146,8 +145,7 @@ const ano = 2026;
     <section class="r-section ambientes" id="ambientes">
       <div class="r-wrap">
         <div class="r-head r-head--center rv">
-          <span class="r-over r-over--center">Ambientes</span>
-          <h2 class="r-title">Diferentes ambientes para aproveitar</h2>
+          <h2 class="r-title"><span class="t-fino">Diferentes</span> <span class="t-forte">ambientes para aproveitar</span></h2>
           <p class="r-lead">Salões integrados para acompanhar cada etapa da comemoração e criar diferentes momentos durante a noite</p>
         </div>
         <div class="ambientes__row">
@@ -166,8 +164,7 @@ const ano = 2026;
     <section class="r-section infra" id="infraestrutura">
       <div class="r-wrap infra__grid">
         <div class="infra__head rv">
-          <span class="r-over">Infraestrutura</span>
-          <h2 class="r-title">Tudo preparado para uma festa sem preocupações</h2>
+          <h2 class="r-title"><span class="t-fino">Tudo preparado para uma</span> <span class="t-forte">festa sem preocupações</span></h2>
           <p class="r-lead">Uma estrutura para receber seus convidados com conforto e muita animação</p>
           <a href="#contato" class="r-btn infra__cta">Quero conhecer o espaço <Fragment set:html={seta} /></a>
         </div>
@@ -194,9 +191,6 @@ const ano = 2026;
     <!-- ====================== DEPOIMENTOS ====================== -->
     <section class="r-section depo" id="depoimentos">
       <div class="r-wrap">
-        <div class="r-head r-head--center rv">
-          <span class="r-over r-over--center">Depoimentos</span>
-        </div>
         <div class="depo__grid">
           {depoimentos.map((d, i) => (
             <figure class={`depo__card rv rv-d${i + 1}`}>
@@ -213,8 +207,7 @@ const ano = 2026;
     <section class="r-section galeria" id="galeria">
       <div class="r-wrap">
         <div class="r-head r-head--center rv">
-          <span class="r-over r-over--center">Galeria</span>
-          <h2 class="r-title">Imagine sua festa acontecendo aqui</h2>
+          <h2 class="r-title"><span class="t-fino">Imagine sua festa</span> <span class="t-forte">acontecendo aqui</span></h2>
           <p class="r-lead">Veja algumas comemorações realizadas na Romana e inspire-se para seus 15 anos</p>
         </div>
         <div class="galeria__grid">
@@ -238,10 +231,10 @@ const ano = 2026;
 
     <!-- ====================== CONTATO ====================== -->
     <section class="r-section contato" id="contato">
+      <LuzesBalada intensidade={0.9} />
       <div class="r-wrap contato__grid">
         <div class="contato__txt rv">
-          <span class="r-over r-over--dark">Contato</span>
-          <h2 class="r-title contato__title">Vamos celebrar juntos seus <em>15 anos?</em></h2>
+          <h2 class="r-title contato__title"><span class="t-fino">Vamos celebrar juntos</span> <span class="t-forte">seus <em>15 anos?</em></span></h2>
           <p class="r-lead contato__lead">Preencha o formulário para receber nosso contato.</p>
           <div class="contato__frame">
             <div class="r-foto contato__arch rv-img rv-d2">
@@ -377,26 +370,8 @@ const ano = 2026;
   .hero__foto img { animation: heroZoom 2.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
   @keyframes heroZoom { from { transform: scale(1.1); } to { transform: scale(1); } }
 
-  /* luz de pista passeando devagar (rosa e violeta) */
-  .hero__spot {
-    position: absolute;
-    inset: -20%;
-    z-index: -1;
-    pointer-events: none;
-    mix-blend-mode: screen;
-    background:
-      radial-gradient(28% 34% at 30% 40%, rgba(232, 196, 192, 0.22), transparent 70%),
-      radial-gradient(26% 30% at 70% 60%, rgba(150, 70, 200, 0.18), transparent 70%);
-    animation: heroSpot 14s ease-in-out infinite alternate;
-  }
-  @keyframes heroSpot {
-    0% { transform: translate3d(-6%, -2%, 0) rotate(0deg); opacity: 0.7; }
-    50% { opacity: 1; }
-    100% { transform: translate3d(8%, 4%, 0) rotate(8deg); opacity: 0.75; }
-  }
-
   /* entrada do texto, linha por linha */
-  .hero__logo, .hero__h1 span, .hero__p, .hero__btn, .hero__rolar {
+  .hero__logo, .hero__h1 span, .hero__p, .hero__btn {
     animation: heroIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .hero__logo { animation-delay: 0.1s; }
@@ -406,33 +381,10 @@ const ano = 2026;
   .hero__h1 .l4 { animation-delay: 0.7s; }
   .hero__p { animation-delay: 0.9s; }
   .hero__btn { animation-delay: 1.05s; }
-  .hero__rolar { animation-delay: 1.6s; }
   @keyframes heroIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 
-  /* indicação de rolar: filete que desce */
-  .hero__rolar {
-    position: absolute;
-    left: 50%;
-    bottom: 26px;
-    width: 1px;
-    height: 54px;
-    margin-left: -0.5px;
-    background: rgba(255, 255, 255, 0.22);
-    overflow: hidden;
-  }
-  .hero__rolar span {
-    position: absolute;
-    left: 0;
-    top: -40%;
-    width: 1px;
-    height: 40%;
-    background: var(--r-champanhe);
-    animation: heroRolar 2.2s ease-in-out infinite;
-  }
-  @keyframes heroRolar { from { top: -40%; } to { top: 100%; } }
-
   @media (prefers-reduced-motion: reduce) {
-    .hero__foto img, .hero__spot, .hero__logo, .hero__h1 span, .hero__p, .hero__btn, .hero__rolar, .hero__rolar span { animation: none; }
+    .hero__foto img, .hero__logo, .hero__h1 span, .hero__p, .hero__btn { animation: none; }
   }
   .hero__btn:hover { background: var(--r-marmore); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6); }
 
@@ -462,8 +414,6 @@ const ano = 2026;
   /* ===== INFRAESTRUTURA (rose: linha 15 anos) ===== */
   .infra { background: var(--r-rose); }
   .infra__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
-  .infra .r-over { color: var(--r-vinho); }
-  .infra .r-over::before { background: var(--r-vinho); }
   .infra__cta { margin-top: 36px; }
   .infra__list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .infra__item {
@@ -493,7 +443,6 @@ const ano = 2026;
 
   /* ===== DEPOIMENTOS ===== */
   .depo { background: var(--r-marmore); }
-  .depo .r-head { margin-bottom: 40px; }
   .depo__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 28px); }
   .depo__card {
     position: relative;
@@ -563,9 +512,10 @@ const ano = 2026;
   .galeria__cta { text-align: center; margin-top: 48px; }
 
   /* ===== CONTATO (conversão: vinho) ===== */
-  .contato { background: linear-gradient(165deg, var(--r-vinho) 0%, var(--r-vinho-profundo) 100%); color: #fff; position: relative; overflow: hidden; }
+  .contato { background: linear-gradient(165deg, var(--r-vinho-profundo) 0%, #2a0a14 100%); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
   .contato__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
   .contato__title { color: #fff; }
+  .contato__title .t-fino { color: rgba(255, 255, 255, 0.86); }
   .contato__title em { font-style: normal; color: var(--r-champanhe); }
   .contato__lead { color: rgba(247, 243, 238, 0.86); }
   .contato__frame { width: min(100%, 300px); margin-top: 48px; }
@@ -607,7 +557,6 @@ const ano = 2026;
     .hero__h1 .l4 { font-size: clamp(22px, 6.4vw, 27px); }
     .hero__p { font-size: 16px; margin-bottom: 24px; }
     .hero__btn { width: 100%; }
-    .hero__rolar { display: none; }
 
     .sobre__grid, .infra__grid, .contato__grid { grid-template-columns: 1fr; }
     .sobre__media { padding: 0 40px 40px 0; max-width: 440px; }
