@@ -1,0 +1,190 @@
+---
+// Formulário de lead no visual da Romana (manual de identidade: Jost, mármore, vinho).
+// O "motor" é o padrão Dmove: campos do preset (config.json > forms.lead-form.preset),
+// envio pelo forms.ts (data-*), honeypot, Flatpickr na data. Não redefina campo aqui.
+import config from '../../config.json';
+import { getPreset, type PresetField } from '../scripts/form-presets';
+
+interface Props {
+  /** id único por formulário na página (o GTM lê a PII por form[data-form-id]) */
+  formId: string;
+  /** sufixo dos ids dos campos, quando há mais de um formulário na página */
+  idSuffix?: string;
+  submitText?: string;
+  /** opção já marcada em "Tipo de evento" (o select continua com todas as opções) */
+  tipoEventoPadrao?: string;
+}
+
+const {
+  formId,
+  idSuffix = '',
+  submitText = 'Enviar solicitação',
+  tipoEventoPadrao,
+} = Astro.props;
+
+const lead = config.forms['lead-form'];
+const preset = getPreset(lead.preset);
+
+// Ordem da copy: Nome · Telefone | E-mail · Data | Nº de pessoas · Tipo de evento · Detalhes
+const ordem = ['empresa', 'nome', 'telefone', 'email', 'data_evento', 'convidados', 'tipo_evento', 'detalhes_adicionais'];
+const fields = [...preset].sort((a, b) => ordem.indexOf(a.name) - ordem.indexOf(b.name));
+
+const labels: Record<string, string> = {
+  convidados: 'Número de pessoas',
+  detalhes_adicionais: 'Detalhes adicionais',
+};
+const placeholders: Record<string, string> = {
+  nome: 'Seu nome completo',
+  telefone: '(31) 00000-0000',
+  email: 'seuemail@exemplo.com',
+  data_evento: 'dd/mm/aaaa',
+  convidados: 'Ex.: 150',
+  detalhes_adicionais: 'Conte um pouco sobre a festa que você imagina',
+};
+const half = new Set(['telefone', 'email', 'data_evento', 'convidados']);
+
+const fid = (f: PresetField) => `form-field-${f.name}${idSuffix}`;
+const gridId = `${formId}-grid`;
+const successId = `${formId}-success`;
+---
+
+<div class="rf">
+  <form
+    class="rf-form"
+    id={gridId}
+    data-form-id={formId}
+    data-project={config.project_slug}
+    data-submit-url={lead.webhooks[0]}
+    data-redirect={lead.redirect_on_success || undefined}
+    data-grid-id={gridId}
+    data-success-id={successId}
+    novalidate
+  >
+    {fields.map((f) => (
+      <div class:list={['rf-field', { 'rf-half': half.has(f.name) }]}>
+        <label for={fid(f)}>
+          {labels[f.name] ?? f.label}
+          {f.hint && <span class="rf-hint"> ({f.hint})</span>}
+        </label>
+        {f.type === 'select' ? (
+          <select id={fid(f)} name={f.name} required={f.required}>
+            {f.options?.map((o) => (
+              <option
+                value={o.value}
+                disabled={o.disabled}
+                selected={tipoEventoPadrao ? o.value === tipoEventoPadrao : o.selected}
+              >
+                {o.label}
+              </option>
+            ))}
+          </select>
+        ) : f.type === 'textarea' ? (
+          <textarea id={fid(f)} name={f.name} rows="4" required={f.required} placeholder={placeholders[f.name]} />
+        ) : (
+          <input
+            id={fid(f)}
+            name={f.name}
+            type={f.type}
+            required={f.required}
+            placeholder={placeholders[f.name] ?? f.placeholder}
+            autocomplete={f.name === 'nome' ? 'name' : f.name === 'email' ? 'email' : f.name === 'telefone' ? 'tel' : 'off'}
+            inputmode={f.name === 'telefone' ? 'tel' : f.name === 'convidados' ? 'numeric' : undefined}
+            min={f.type === 'number' ? '1' : undefined}
+            data-datepicker={f.datepicker ? 'true' : undefined}
+          />
+        )}
+      </div>
+    ))}
+
+    <input type="text" name="website" class="rf-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <p class="rf-msg" id={`${formId}FormMsg`} role="alert"></p>
+
+    <button type="submit" class="rf-submit form-submit">
+      <span class="btn-text">{submitText}</span>
+      <span class="btn-loading" style="display:none">Enviando...</span>
+    </button>
+  </form>
+
+  <div class="rf-success" id={successId} role="status">
+    <strong>Recebemos sua solicitação!</strong>
+    <p>Em breve nossa equipe entra em contato.</p>
+  </div>
+</div>
+
+<style>
+  .rf-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 16px;
+  }
+  .rf-field { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+  .rf-half { grid-column: span 1; }
+
+  .rf-field label {
+    font: 500 12px/1.2 var(--font-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--r-grafite);
+  }
+  .rf-hint { text-transform: none; letter-spacing: 0; color: var(--r-taupe); font-weight: 400; font-size: 13px; }
+
+  .rf-field input,
+  .rf-field select,
+  .rf-field textarea {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--r-areia);
+    border-radius: 4px;
+    color: var(--r-grafite);
+    font: 400 16px/1.4 var(--font-body);
+    padding: 13px 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .rf-field textarea { resize: vertical; min-height: 104px; }
+  .rf-field input::placeholder,
+  .rf-field textarea::placeholder { color: var(--r-taupe); opacity: 0.75; }
+  .rf-field input:focus,
+  .rf-field select:focus,
+  .rf-field textarea:focus {
+    border-color: var(--r-champanhe);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.22);
+  }
+  .rf-field select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%236B1E2E' stroke-width='1.5' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
+
+  .rf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; font: inherit; }
+  .rf-msg { grid-column: 1 / -1; display: none; color: #b3261e; font-size: 14px; }
+
+  .rf-submit {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    width: 100%;
+    background: var(--r-vinho);
+    color: #fff;
+    border-radius: 4px;
+    padding: 17px 24px;
+    font: 600 15px/1.2 var(--font-body);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .rf-submit:hover { background: var(--r-vinho-profundo); transform: translateY(-1px); }
+  .rf-submit:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+  .rf-success { display: none; text-align: center; padding: 56px 8px; }
+  .rf-success.active { display: block; }
+  .rf-success strong { display: block; font: 500 24px/1.25 var(--font-display); color: var(--r-vinho); margin-bottom: 8px; }
+  .rf-success p { color: var(--r-taupe); }
+
+  @media (max-width: 600px) {
+    .rf-half { grid-column: 1 / -1; }
+  }
+</style>
