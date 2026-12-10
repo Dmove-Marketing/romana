@@ -64,6 +64,7 @@ p { color: inherit; line-height: 1.6; }
 .r-lead {
   margin-top: 18px;
   font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.44; /* 10% menor que o padrão (1.6), pedido da Criação */
   color: var(--r-grafite);
   max-width: 560px;
   text-wrap: pretty;
