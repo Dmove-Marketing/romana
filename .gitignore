@@ -19,6 +19,3 @@ npm-debug.log*
 
 # artefatos de conversão (scaffold greenfield)
 _work/
-
-# mídia do cliente (vai para o CDN/Drive, nunca para o git)
-public/media/

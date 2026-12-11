@@ -1,18 +1,18 @@
 {
   "project_name": "Romana Recepções - Landing pages",
   "project_slug": "romana-recepcoes",
-  "domain": "eventos.cliente.com.br",
+  "domain": "eventos.romanarecepcoes.com.br",
   "client": "Romana Recepções",
   "environment": "development",
   "tracking": {
-    "gtm_id": "GTM-XXXXXXX",
+    "gtm_id": "",
     "enabled": true
   },
   "whatsapp": {
     "phone": "5511900000000",
     "display_name": "Romana Recepções",
     "avatar": "/images/whatsapp-avatar.jpg",
-    "enabled": true
+    "enabled": false
   },
   "forms": {
     "lead-form": {
@@ -20,7 +20,7 @@
       "preset": "social",
       "redirect_on_success": "",
       "webhooks": [
-        "https://server3n8n.dmove.com.br/webhook/preencher-slug"
+        "https://server3n8n.dmove.com.br/webhook/romana"
       ]
     }
   },
@@ -30,11 +30,11 @@
   "deploy": {
     "user": "root",
     "server": "157.173.197.116",
-    "remote_path": "/var/www/eventos.cliente.com.br"
+    "remote_path": "/var/www/eventos.romanarecepcoes.com.br"
   },
   "meta": {
     "created_at": "2026-12-10",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "owner": "Dmove"
   }
 }

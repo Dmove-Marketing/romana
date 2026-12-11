@@ -1,18 +1,102 @@
 ---
-// Página placeholder do template. Substitua pelo conteúdo do projeto.
-// Fluxo completo: veja CLAUDE.md.
+// Hub das páginas (home de triagem) · Romana Recepções
+// Padrão em docs/home-triagem.md: sem formulário e sem WhatsApp, um card por funil.
 import Base from '../layouts/Base.astro';
+import config from '../../config.json';
+import '../styles/romana.css';
+
+const M = '/media';
+const foto = (nome: string) => ({
+  src: `${M}/home/${nome}-480.webp`,
+  srcset: `${M}/home/${nome}-480.webp 480w, ${M}/home/${nome}-770.webp 770w`,
+});
+
+// Só entra card de funil que já tem LP. Para um funil novo, acrescentar um item aqui.
+const cards = [
+  { funil: 'debutante', label: 'Debutante', href: '/15-anos/', ...foto('card-debutante_home'), alt: 'Debutante ao lado da mesa de doces decorada com flores' },
+];
+
+const ano = 2026;
 ---
 
-<Base title="Dmove — Template de Landing Page" noIndex={true}>
-  <main style="min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-family:system-ui,sans-serif;">
-    <div style="max-width:640px;">
-      <h1 style="font-size:2rem;margin-bottom:16px;">dmove-astro-template</h1>
-      <p style="opacity:.75;line-height:1.6;">
-        Clone deste modelo pronto. Para iniciar um projeto, siga o
-        <strong>CLAUDE.md</strong>: responda o onboarding, informe onde está o HTML
-        recebido do time (Claude Design) e a pasta de destino, e a implementação segue as Fases 1–7.
-      </p>
+<Base
+  title="Romana Recepções · Espaço para eventos no Buritis, em BH"
+  description="Espaço para festa de 15 anos na Romana Recepções, no bairro Buritis, em Belo Horizonte."
+  canonical={`https://${config.domain}/`}
+  theme="light"
+  noIndex={config.environment !== 'production'}
+  hideWhatsApp={true}
+>
+  <link slot="head" rel="preload" href="/fonts/jost-light.woff2" as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" href="/fonts/jost-medium.woff2" as="font" type="font/woff2" crossorigin />
+
+  <main class="hub">
+    <div class="r-wrap hub__inner">
+      <img class="hub__logo" src={`${M}/logo-romana-vinho.svg`} alt="Romana Recepções" width="220" height="37" fetchpriority="high" />
+
+      <h1 class="r-title hub__h1">
+        <span class="t-fino">Você procura um espaço para</span>
+        <span class="t-forte">qual tipo de evento?</span>
+      </h1>
+
+      <ul class="hub__grid">
+        {cards.map((c, i) => (
+          <li>
+            <a class="card" href={c.href} data-funil={c.funil}>
+              <img src={c.src} srcset={c.srcset} sizes="(max-width: 820px) 100vw, 360px" width="480" height="436" alt={c.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              <span class="card__corpo">
+                <span class="card__nome">{c.label}</span>
+                <span class="card__cta">Solicitar orçamento</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
+
+    <footer class="rodape">
+      <p>Copyright © {ano} Romana Recepções - Todos os direitos reservados · Desenvolvido por Dmove</p>
+      <p>Romana Recepções e Eventos Ltda · CNPJ 07.265.467/0001-02 · R. Ístria Ferraz, 30, Buritis, Belo Horizonte/MG</p>
+    </footer>
   </main>
+
+  <script>
+    document.querySelectorAll<HTMLAnchorElement>('a[data-funil]').forEach((a) => {
+      a.addEventListener('click', () => {
+        (window as any).dataLayer?.push({ event: 'escolha_funil', funil: a.dataset.funil });
+      });
+    });
+  </script>
 </Base>
+
+<style>
+  .hub { min-height: 100svh; display: flex; flex-direction: column; }
+  .hub__inner { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(40px, 6vw, 72px); }
+  .hub__logo { width: clamp(180px, 18vw, 240px); height: auto; }
+  .hub__h1 { margin: clamp(32px, 4vw, 52px) 0 clamp(28px, 3.4vw, 44px); text-align: center; }
+  .hub__h1 .t-fino { font-size: clamp(19px, 2.2vw, 28px); }
+  .hub__h1 .t-forte { font-size: clamp(28px, 3.6vw, 46px); }
+
+  /* centraliza com 1 card e comporta até 3 por linha quando entrarem outros funis */
+  .hub__grid { list-style: none; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 2.6vw, 30px); }
+  .hub__grid li { flex: 1 1 260px; max-width: 360px; }
+
+  .card { position: relative; display: block; aspect-ratio: 11 / 10; overflow: hidden; isolation: isolate; border: 2px solid var(--r-champanhe); border-radius: 2px; background: var(--r-vinho-profundo); color: #fff; transition: transform 0.45s var(--r-ease), box-shadow 0.45s var(--r-ease); }
+  .card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--r-ease); }
+  .card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 4, 9, 0.12) 30%, rgba(40, 10, 20, 0.88) 100%); }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -24px rgba(74, 18, 32, 0.7); }
+  .card:hover img { transform: scale(1.06); }
+  .card:focus-visible { outline: 2px solid var(--r-vinho); outline-offset: 4px; }
+  .card__corpo { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .card__nome { font: 500 clamp(22px, 2.2vw, 28px)/1.1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; }
+  .card__cta { padding: 12px 18px; border-radius: 2px; background: var(--r-vinho); font: 600 12.5px/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.3s, color 0.3s; }
+  .card:hover .card__cta { background: var(--r-marmore); color: var(--r-vinho); }
+
+  .rodape { padding: 24px; border-top: 1px solid var(--r-areia); text-align: center; color: var(--r-taupe); font-size: 12.5px; }
+  .rodape p + p { margin-top: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card img { transition: none; }
+    .card:hover, .card:hover img { transform: none; }
+  }
+</style>

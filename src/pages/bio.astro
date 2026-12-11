@@ -1,0 +1,125 @@
+---
+// BIO do Instagram · Romana Recepções
+// Textos e links: comentário da tarefa "Desenvolvimento: BIO do Instagram" (ClickUp 17tn049aczf).
+// Botão "Festa de 15 anos": checklist de desenvolvimento do Funil 01.
+import Base from '../layouts/Base.astro';
+import LeadFormRomana from '../components/LeadFormRomana.astro';
+import config from '../../config.json';
+import '../styles/romana.css';
+
+const M = '/media';
+
+// Capa: IMG_0005.JPG do Drive (indicada na tarefa), panorâmica recortada em 4:5 no lustre.
+const capa = {
+  src: `${M}/bio/capa-600.webp`,
+  srcset: `${M}/bio/capa-600.webp 600w, ${M}/bio/capa-1120.webp 1120w`,
+  alt: 'Salão da Romana Recepções com lustre de cristal, mesas decoradas e cobertura de vidro',
+};
+
+const links = [
+  { texto: 'Festa de 15 anos', href: '/15-anos/', funil: 'debutante' },
+  { texto: 'Conheça nosso site', href: 'https://www.romanarecepcoes.com.br/', externo: true },
+  { texto: 'Facebook', href: 'https://www.facebook.com/romanarecepcoeseeventos/', externo: true },
+];
+
+const ano = 2026;
+---
+
+<Base
+  title="Romana Recepções · Debutantes, Casamentos e Formaturas em BH"
+  description="Ambientes integrados e estrutura para celebrar em grande estilo, no bairro Buritis, em Belo Horizonte."
+  theme="light"
+  noIndex={config.environment !== 'production'}
+>
+  <link slot="head" rel="preload" href="/fonts/jost-light.woff2" as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" href="/fonts/jost-medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" as="image" href={capa.src} imagesrcset={capa.srcset} imagesizes="(max-width: 560px) 100vw, 560px" fetchpriority="high" />
+
+  <main class="bio">
+    <header class="capa">
+      <img class="capa__foto" src={capa.src} srcset={capa.srcset} sizes="(max-width: 560px) 100vw, 560px" width="600" height="750" alt={capa.alt} fetchpriority="high" />
+      <img class="capa__logo" src={`${M}/logo-romana-creme.svg`} alt="Romana Recepções" width="150" height="25" />
+      <div class="capa__txt">
+        <p class="capa__tipos">Debutantes <span aria-hidden="true">|</span> Casamentos <span aria-hidden="true">|</span> Formaturas</p>
+        <h1 class="r-title capa__h1">
+          <span class="t-fino">O espaço onde momentos especiais</span>
+          <span class="t-forte">se tornam inesquecíveis</span>
+        </h1>
+        <p class="capa__p">Ambientes integrados e estrutura para celebrar em grande estilo</p>
+      </div>
+    </header>
+
+    <nav class="links" aria-label="Links da Romana Recepções">
+      {links.map((l) => (
+        <a
+          class="r-btn r-btn--light"
+          href={l.href}
+          target={l.externo ? '_blank' : undefined}
+          rel={l.externo ? 'noopener' : undefined}
+          data-funil={l.funil}
+        >{l.texto}</a>
+      ))}
+    </nav>
+
+    <section class="contato" id="contato" aria-labelledby="contato-titulo">
+      <h2 class="contato__titulo" id="contato-titulo">Vamos celebrar juntos?</h2>
+      <p class="contato__p">Preencha o formulário para receber nosso contato.</p>
+      <div class="contato__card">
+        <LeadFormRomana formId="lead-form-bio" />
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <p>Copyright © {ano} Romana Recepções - Todos os direitos reservados</p>
+      <p>Romana Recepções e Eventos Ltda · CNPJ 07.265.467/0001-02 · R. Ístria Ferraz, 30, Buritis, Belo Horizonte/MG</p>
+    </footer>
+  </main>
+
+  <script>
+    import { initForms } from '../scripts/forms';
+    import flatpickr from 'flatpickr';
+    import { Portuguese } from 'flatpickr/dist/l10n/pt.js';
+    import 'flatpickr/dist/flatpickr.min.css';
+
+    document.querySelectorAll<HTMLInputElement>('[data-datepicker]').forEach((el) => {
+      flatpickr(el, { locale: Portuguese, dateFormat: 'd/m/Y', minDate: 'today', disableMobile: true, allowInput: false });
+    });
+    initForms();
+
+    // Escolha de funil (contrato em docs/tracking-gtm.md). O Lead só sai no envio do formulário.
+    document.querySelectorAll<HTMLAnchorElement>('a[data-funil]').forEach((a) => {
+      a.addEventListener('click', () => {
+        (window as any).dataLayer?.push({ event: 'escolha_funil', funil: a.dataset.funil });
+      });
+    });
+  </script>
+</Base>
+
+<style>
+  :global(body) { background: #12060b; }
+  .bio { max-width: 560px; margin: 0 auto; background: var(--r-vinho-profundo); color: #fff; }
+
+  .capa { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: clamp(600px, 150vw, 700px); padding: 28px 24px 8px; text-align: center; }
+  .capa__foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .capa::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 4, 9, 0.9) 0%, rgba(14, 4, 9, 0.6) 11%, rgba(14, 4, 9, 0.1) 28%, rgba(30, 8, 16, 0.7) 62%, var(--r-vinho-profundo) 100%); }
+  .capa__logo { width: 140px; height: auto; }
+  .capa__tipos { font: 500 clamp(10.5px, 3vw, 12px)/1.4 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--r-champanhe); margin-bottom: 14px; }
+  .capa__tipos span { margin: 0 3px; }
+  .capa__h1 { color: #fff; }
+  .capa__h1 .t-fino { color: #fff; font-size: clamp(20px, 5.6vw, 28px); }
+  .capa__h1 .t-forte { font-size: clamp(27px, 8vw, 40px); margin-top: 6px; }
+  .capa__p { margin: 14px auto 0; max-width: 360px; font-weight: 300; font-size: 17px; line-height: 1.4; }
+
+  .links { display: flex; flex-direction: column; gap: 12px; padding: 28px 24px 8px; }
+  .links .r-btn { width: 100%; }
+
+  .contato { padding: 48px 24px 56px; text-align: center; }
+  .contato__titulo { font: 500 26px/1.15 var(--font-display); text-transform: uppercase; color: #fff; }
+  .contato__p { margin-top: 10px; color: rgba(247, 243, 238, 0.86); }
+  .contato__card { margin-top: 28px; padding: 28px 20px; background: var(--r-marmore); color: var(--r-grafite); border-radius: 6px; text-align: left; }
+  /* coluna estreita: um campo por linha */
+  .contato__card :global(.rf-half) { grid-column: 1 / -1; }
+
+  .rodape { padding: 32px 24px 40px; background: var(--r-grafite); color: rgba(247, 243, 238, 0.72); text-align: center; font-size: 12.5px; }
+  .rodape p + p { margin-top: 10px; opacity: 0.75; }
+</style>
