@@ -1,0 +1,11 @@
+// Deploy na Cloudflare (Workers Builds: build "npm run build", deploy "npx wrangler deploy").
+// O site é 100% estático: o Worker só serve os arquivos de dist/.
+// Sem este arquivo, o wrangler tenta instalar o adaptador @astrojs/cloudflare sozinho e o deploy quebra.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "romana",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
