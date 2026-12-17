@@ -9,16 +9,16 @@ import '../styles/romana.css';
 
 const M = '/media';
 
-// Capa: IMG_0005.JPG do Drive (indicada na tarefa). É uma panorâmica:
-// no celular, recorte 4:5 no lustre; no desktop, a foto inteira.
+// Capa: IMG_7132 (mesa posta no salão). No celular, recorte 4:5 na mesa; no desktop, a foto inteira.
+// Nome novo a cada troca de foto, porque o nginx guarda os assets por 1 ano.
 const capa = {
-  src: `${M}/bio/capa-600.webp`,
-  srcset: `${M}/bio/capa-600.webp 600w, ${M}/bio/capa-1120.webp 1120w`,
+  src: `${M}/bio/capa-mesa-600.webp`,
+  srcset: `${M}/bio/capa-mesa-600.webp 600w, ${M}/bio/capa-mesa-1120.webp 1120w`,
   sizes: '(max-width: 560px) 100vw, 560px',
-  larga: `${M}/bio/capa-larga-1600.webp 1600w, ${M}/bio/capa-larga-2560.webp 2560w`,
-  // a foto (2,66:1) cobre a tela inteira, então a largura renderizada pode passar de 100vw
-  largaSizes: 'max(100vw, 266vh)',
-  alt: 'Salão da Romana Recepções com lustre de cristal, mesas decoradas e cobertura de vidro',
+  larga: `${M}/bio/capa-mesa-larga-1600.webp 1600w, ${M}/bio/capa-mesa-larga-2560.webp 2560w`,
+  // a foto (3:2) cobre a tela inteira, então a largura renderizada pode passar de 100vw
+  largaSizes: 'max(100vw, 150vh)',
+  alt: 'Mesa posta com arranjo de flores no salão da Romana Recepções, junto à parede de pedra iluminada',
 };
 // mesmo corte dos @media do <style>
 const DESKTOP = '(min-width: 900px)';
@@ -47,7 +47,7 @@ const ano = 2026;
   <main class="bio">
     <header class="capa">
       <picture>
-        <source media={DESKTOP} srcset={capa.larga} sizes={capa.largaSizes} width="2560" height="963" />
+        <source media={DESKTOP} srcset={capa.larga} sizes={capa.largaSizes} width="2560" height="1707" />
         <img class="capa__foto" src={capa.src} srcset={capa.srcset} sizes={capa.sizes} width="600" height="750" alt={capa.alt} fetchpriority="high" />
       </picture>
       <img class="capa__logo" src={`${M}/logo-romana-creme.svg`} alt="Romana Recepções" width="150" height="25" />
@@ -143,6 +143,7 @@ const ano = 2026;
   /* desktop: capa em tela cheia, botões lado a lado sobre ela e formulário em duas colunas */
   @media (min-width: 900px) {
     .bio { max-width: none; }
+    .capa__foto { object-position: 50% 40%; }
     .capa { min-height: max(660px, 100svh); padding: 36px 24px 164px; }
     .capa__logo { width: 200px; }
     .capa__tipos { font-size: 13px; letter-spacing: 0.22em; margin-bottom: 18px; }
